@@ -1,0 +1,26 @@
+# Internship_Backup: allow-list. Everything is ignored except what is listed below.
+/*
+
+# Context files
+!/.gitignore
+!/README.md
+!/CLAUDE.md
+!/project.md
+!/plan.md
+
+# Weekly packs and day checklists (Week 1, Week 2, ...)
+!/Week */
+
+# Never back up data, models or secrets, even inside the Week folders
+*.pt
+*.pth
+*.onnx
+*.zip
+*.jpg
+*.jpeg
+*.png
+*.bmp
+*.tif
+*.tiff
+*.db
+.env
