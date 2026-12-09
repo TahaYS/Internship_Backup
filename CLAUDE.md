@@ -19,6 +19,13 @@ No code is committed, pushed or merged without tests that prove it works. "Prope
 6. **All tests must pass before committing:** run `pytest` locally in the repo venv (`.venv\Scripts\python.exe -m pytest`), and CI must be green before merging. A failing or skipped test is never merged. Fix the code, or explain why in the PR and get approval.
 7. **Bug found → test first:** write a test that reproduces the bug, then fix it.
 
+### Agreed decisions (details in the repo's `docs/adr/`; the ADRs win)
+- **ADR 001 label format** (agreed 9 Dec): one JSON file per image; pixel coordinates (YOLO 0–1 only at export, via `width`/`height`); objects have `id` (`obj-001`, never reused), status `draft`/`verified`/`rejected`, append-only `history` `{time, who, action, old, new}`; no deletes (reject instead).
+- **ADR 002 manifest** (agreed 9 Dec): read-only `ds-vNNN`; `kind` = `train`/`locked_test`; `class_order` copied from `registry.yaml`; checksums verified on import; creation fails if any image SHA-256 is in a locked manifest.
+- **Schema version:** a string like `"v1"`, field `schema_version`, the same in labels, manifests and `registry.yaml`.
+- Status: agreed by both interns, awaiting supervisor approval (PR from branch `T03`).
+- PRs are approved and merged by the supervisors, never by us.
+
 ### Keeping the context files useful
 - **`CLAUDE.md` stays short.** It is loaded every session, so it holds only rules, key decisions as one-line summaries, and pointers. No long explanations or copied documents.
 - **Details go in `project.md`** (full project context, read on demand) or in the repo's `docs/adr/` (official decisions).

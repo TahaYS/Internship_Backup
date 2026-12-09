@@ -4,7 +4,8 @@
 |---|---|
 | **Task** | T03 (both interns) · Epic E1 Setup and Data Contract · Day 1, Tue 8 Dec 2026 |
 | **Owners** | Taha Yasin Shah and Rimsha Mahmood |
-| **Status** | **Proposed** by Taha (8 Dec 2026), sent to Rimsha for review and approval. Everything below is a proposal until she agrees. The ADRs then also need **supervisor approval** before merge. |
+| **Status** | **Agreed** by Taha and Rimsha (9 Dec 2026), with Rimsha's changes. **The source of truth is now `docs/adr/001-label-format.md` and `002-manifest.md` on branch `T03`**; where this plan differs, the ADRs win. Awaiting **supervisor approval** before merge. |
+| **Changes from this plan** | One JSON file per image (image fields at top, `objects` list); `width`/`height` added; object `id` (`obj-001`, never reused); deleting = `status: rejected`; manifest has `kind` (`train`/`locked_test`) and `class_order` copied from `registry.yaml`; leak check by SHA-256; `handoff/locked/` is transport only. |
 | **Branch** | `T03`, created from `T01` (or from `main` once T01 is merged), so `docs/adr/` exists |
 | **Depends on** | Nothing. Uses the proposal sections "One label in our format" and "What a dataset looks like on disk". |
 | **Unlocks** | Every module. T05 (`core/labels.py`, `core/manifest.py`) turns these ADRs into code on Day 2. |

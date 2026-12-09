@@ -324,11 +324,19 @@ My laptop has the same `datasets/` and `reports/` layout but no `registry/` of r
 
 **Decisions and open questions**
 - ✅ `cvat-sdk` pinned to `2.84.0` to match the CVAT server. It needs Python 3.11+.
-- ❓ Python 3.11+ instead of the card's 3.10+: needs supervisor approval (raised in PR "repo skeleton").
+- ❓ Python 3.11+ instead of the card's 3.10+: needs supervisor approval (raised in the T01 PR).
 - ❓ `tests/sample_data`: images can't be committed, but CI e2e tests need them. Where should CI get them?
 - ❓ CI on Linux: plain `pip install` pulls the CUDA PyTorch build (several GB). Rimsha's workflow should install CPU torch first.
 - ❓ Calendar conflict between "Day 20 is Tue 5 Jan" and the gate table (Day 15 shown Tue 5 Jan).
 - ℹ Running `annotator` with no arguments exits with code 2 (Typer default); check it doesn't clash with ADR 003's exit codes.
 
+- ✅ ADR 001 and 002 agreed by both interns (9 Dec), on branch `T03`; awaiting supervisor approval.
+- ✅ Schema version: follow T03 as pushed. `schema_version: "v1"` (string) in labels, manifests and `registry.yaml`. Rimsha told to change T06's `class_schema_version: 1` to match (waiting). Until then T05's registry class check stops with a clear error.
+- ❓ Rules T05 added beyond the ADRs, raised in the T05 PR: a verified/rejected object needs a reviewer; first history entry must be `create`; locked sets may use ids like `d405-t001`.
+- ✅ PRs are approved and merged by the supervisors, never by us.
+- ⏸ T04 (ADR 003 CLI + `configs/default.yaml`) postponed, to be started later with Rimsha. My share: blur/exposure/pHash thresholds on 20 NexiGo images + SKIP rule. T07 (Day 3) needs ADR 003 merged and the `default.yaml` PR open.
+- ℹ Screw localization weights still have 2 classes (`no_screw`, `screw_roi`); noted in PR #3 (T06).
+
 **Progress**
-- Day 1: branch `T01` pushed (commit `963a54b`; renamed from the card's `setup/skeleton`); PR "repo skeleton" to open and get reviewed. CVAT to start. T03 ADRs with Rimsha pending.
+- Day 1: branch `T01` pushed (commit `963a54b`; renamed from the card's `setup/skeleton`); PR raised. CVAT still to start.
+- Day 2 (9 Dec): Rimsha pushed T02, T03 (ADRs, agreed), T06 (PR #3). Received `champions_2026-12-09.zip` and `day1_smoke.zip` (checksum verified), saved in `handoff/`. `registry sync` tested OK. PRs raised for T01 and T03 (awaiting supervisors). T05 pushed (branch `T05` from `T03`, commit `d0e1cfc`, 104 tests, rigorous check passed: clean install, ruff, warnings-as-errors, T06 integration, real-image end-to-end); PR to open with base `main`. T04 postponed. Next: T07 ingest (Day 3).
